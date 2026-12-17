@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --page-bg: #f4f7fb;
+    --card-bg: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    --chart-grid: #e2e8f0;
+    --chart-axis: #94a3b8;
+  }
+  html.dark {
+    color-scheme: dark;
+    --page-bg: #0b1224;
+    --card-bg: #111c31;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #26354d;
+    --chart-grid: #29384f;
+    --chart-axis: #71829b;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply font-sans antialiased;
+    background: var(--page-bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500/60 ring-offset-1;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl shadow-card transition-all duration-200;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(148 163 184 / 0.5) transparent;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes loading {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+/* Recharts: no focus outline box around the chart surface */
+.recharts-wrapper *:focus {
+  outline: none;
+}
+html.dark body {
+  background-color: var(--page-bg);
+  color: var(--text-primary);
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-slate-50,
+html.dark .bg-slate-100 {
+  background-color: var(--card-bg);
+}
+
+/* Let table headers and sticky action cells blend with the dark table surface. */
+html.dark table thead tr,
+html.dark table thead th,
+html.dark table tbody td.sticky,
+html.dark table tbody td[class*='bg-white'],
+html.dark table thead th[class*='bg-slate'] {
+  background-color: transparent;
+}
+
+html.dark table tbody tr {
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+html.dark table tbody tr:hover {
+  background-color: transparent;
+  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.22));
+  transform: translateY(-1px);
+}
+
+html.dark [class~='hover:bg-slate-50']:hover,
+html.dark [class~='hover:bg-slate-100']:hover {
+  background-color: transparent;
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.55);
+}
+
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-300 {
+  border-color: var(--border-color);
+}
+
+html.dark .card { background-color: var(--card-bg); border-color: var(--border-color); }
+html.dark .shadow-card { box-shadow: 0 2px 10px rgb(0 0 0 / 0.2); }
+html.dark .recharts-cartesian-grid line { stroke: var(--chart-grid); }
+html.dark .recharts-text { fill: var(--text-secondary); }
+html.dark .recharts-tooltip-wrapper > div { background-color: #111c31 !important; border-color: var(--border-color) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-slate-700 {
+  color: #f1f5f9;
+}
+
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #cbd5e1;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-color: #475569;
+}
