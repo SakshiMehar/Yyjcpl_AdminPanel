@@ -37,7 +37,7 @@ function greeting() {
 export default function DashboardPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const { data, loading, error, refetch } = useApiQuery(() => dashboardService.getOverview(), []);
+  const { data, error, refetch } = useApiQuery(() => dashboardService.getOverview(), []);
   const jobPostingQuery = useApiQuery(() => dashboardService.getJobPostingAnalytics(), []);
   const signupQuery = useApiQuery(() => dashboardService.getSignupAnalytics(), []);
   const recentJobsQuery = useApiQuery(() => dashboardService.getRecentJobs(30), []);
