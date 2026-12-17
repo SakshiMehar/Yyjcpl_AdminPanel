@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # YYJCPL Admin Panel – Web
 
 The responsive web version of the YYJCPL admin app. One React app serves phones, tablets and desktops in the browser. It contains the **frontend only**: the backend APIs are added later by the backend developer.
@@ -83,3 +84,7 @@ Modals open as bottom sheets on phones. Inputs use 16px text on phones, so iOS d
 5. **Errors:** `{ message }`, `{ error }` and field errors (`{ errors: { field: msg } }` or `[{ field, message }]`) are shown automatically.
 6. **Exports:** `GET …/reports/:type/export?format=csv|xlsx|pdf` should return a file. The file name is taken from `Content-Disposition`.
 7. **Go live:** set `VITE_USE_SAMPLE_DATA=false`. Once nothing references `src/services/sample-data/` any more, delete that folder.
+=======
+# Yyjcpl_AdminPanel
+YYJCPL Jobs is a React Native mobile app connecting candidates and recruiters, with role-based workflows for job discovery, applications, candidate search, shortlisting, and interview management
+>>>>>>> 9dd35933b81d0c95e74c50b35aaee741c956afdb
