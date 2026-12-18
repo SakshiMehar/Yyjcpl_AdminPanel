@@ -27,8 +27,7 @@ export const optionalPhone = z
   .optional();
 
 export const loginSchema = z.object({
-  // The configured backend administrator may use `admin` rather than an email
-  // address. The payload field stays named `email` because that is the API contract.
+  // The admin endpoint accepts its configured ID (for example, "admin") in `email`.
   email: z.string().trim().min(1, 'Enter your admin login'),
   password: z.string().min(1, 'Enter your password'),
   remember: z.boolean(),

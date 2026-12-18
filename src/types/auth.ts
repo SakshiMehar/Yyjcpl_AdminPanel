@@ -14,7 +14,7 @@ export interface AuthUser {
   permissions: Permission[];
 }
 
-/** Body of POST /api/admin/auth/login. */
+/** Body of POST /api/admin/auth/login. `email` may contain the configured admin ID. */
 export interface LoginRequest {
   email: string;
   password: string;

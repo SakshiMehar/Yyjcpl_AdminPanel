@@ -12,7 +12,7 @@ type IdPath = (id: string) => string;
 
 export const ENDPOINTS = {
   auth: {
-    login: '/admin/auth/login', // ✅ POST /api/admin/auth/login
+    login: '/admin/auth/login', // ✅ POST /api/admin/auth/login (admin ID + password)
     me: '/admin/auth/me', // ✅ GET /api/admin/auth/me
     forgotPassword: '/auth/forgot-password', // ⚠️ confirm it works for admin accounts
     resetPassword: '/auth/reset-password', // ⚠️ confirm it works for admin accounts
